@@ -126,7 +126,7 @@ a.card:active{opacity:.8}
 .sf-bar svg{width:12px;height:12px;opacity:.8}
 
 /* ---------- Chess ---------- */
-.ch-app{height:100%;display:flex;flex-direction:column;background:#262421}
+.ch-app{height:100%;display:flex;flex-direction:column;background:#2f2d2a}
 .ch-tabs{display:flex;gap:10px;padding:12px 16px}
 .ch-tab{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 10px;border-radius:999px;background:#33312e;color:#bababa;font-size:15px;font-weight:600}
 .ch-tab svg{width:22px;height:22px}
@@ -170,6 +170,37 @@ a.card:active{opacity:.8}
 .calc-bar span{font-weight:600}
 .calc-bar a{color:var(--blue);font-weight:600}
 .calc-frame{flex:1;min-height:0;width:100%;border:0;background:#fff;display:block}
+.pf-banner{position:relative;margin:-6px -16px 0;height:150px;overflow:hidden;background:#6a8a4a}
+.pf-banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pf-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(47,45,42,.4) 45%,#2f2d2a 100%)}
+.pf-id{display:flex;gap:14px;align-items:flex-end;margin-top:-64px;position:relative;z-index:1}
+.pf-avx{position:relative;flex:none;width:96px;height:96px}
+.pf-avx .img{width:100%;height:100%;border-radius:10px;background:#e8e7e5;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pf-avx .img img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-avx .img svg{width:68%;height:68%;display:block}
+.pf-avx .dot{position:absolute;right:-7px;bottom:-7px;width:28px;height:28px;border-radius:50%;background:#7fa650;border:5px solid #2f2d2a}
+.pf-avx .dot.off{background:#7d7a77}
+.pf-who{min-width:0;padding-bottom:4px}
+.pf-un{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:24px;font-weight:800;letter-spacing:-.01em;word-break:break-all}
+.flag-ng{display:inline-block;width:26px;height:18px;border-radius:2px;background:linear-gradient(90deg,#008751 0 33.3%,#fff 33.3% 66.6%,#008751 66.6%)}
+.pf-ttl{font-size:13px;font-weight:800;background:#b33430;color:#fff;border-radius:5px;padding:2px 6px}
+.pf-real{font-size:15px;font-weight:600;color:#bababa;margin-top:2px}
+.pf-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.pf-facts b{display:block;font-size:18px;font-weight:800}
+.pf-facts span{display:block;font-size:15px;font-weight:800;color:#8d8a87;margin-top:2px}
+.pf-tiles{display:grid;gap:10px;margin-bottom:24px}
+.tile3{border-radius:8px;background:#45423f;text-align:center;padding:14px 6px 12px}
+.tile3 svg{width:44px;height:44px;display:block;margin:0 auto 8px}
+.tile3 b{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.tile3.streak{background:#294640}.tile3.league{background:#4a3a22}
+.pf-rate{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scroll-snap-type:x proximity}
+.rcard{flex:1 0 108px;scroll-snap-align:start;background:#45423f;border-radius:8px;text-align:center;padding:14px 6px 12px}
+.rcard svg{width:40px;height:40px;display:block;margin:0 auto 6px}
+.rcard b{display:block;font-size:24px;font-weight:800}
+.rcard span{display:block;font-size:15px;font-weight:800;color:#8d8a87;margin-top:2px}
+.app-close{position:absolute;top:calc(env(safe-area-inset-top) + 50px);right:14px;z-index:6;width:38px;height:38px;border-radius:50%;background:rgba(70,70,74,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.app-close svg{width:14px;height:14px;display:block}
+.ch-tabs{padding-right:62px}
 /* ---------- Tools ---------- */
 .space{position:absolute;inset:0;overflow:hidden;--s:56px;background:#000}
 .stars{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -210,6 +241,8 @@ a.card:active{opacity:.8}
   .l.red{background:#ff5f57}.l.yel{background:#febc2e}.l.grn{background:#28c840}
   .tb-title{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:rgba(255,255,255,.7);pointer-events:none}
   .homebar{display:none}
+  .app-close{display:none}
+  .ch-tabs{padding-right:16px}
   .calc-app{padding-bottom:0}
   .sf-bar{position:absolute;left:50%;transform:translateX(-50%);width:min(420px,80%);bottom:20px}
   .lock-bar{display:none}
@@ -246,6 +279,7 @@ a.card:active{opacity:.8}
       </header>
       <div id="appBody"></div>
       <button class="homebar" id="homebar" aria-label="Go to home screen"></button>
+      <button class="app-close" id="appClose" aria-label="Close app and go home"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
     </div>
   </section>
 
@@ -436,6 +470,7 @@ function closeApp(){
 }
 $("#closeBtn").addEventListener("click",closeApp);
 $("#homebar").addEventListener("click",closeApp);
+$("#appClose").addEventListener("click",closeApp);
 appLayer.addEventListener("click",e=>{if(e.target===appLayer&&matchMedia("(min-width:821px) and (min-height:561px)").matches)closeApp();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeApp();});
 
@@ -502,18 +537,19 @@ async function recentGames(){
   return games.sort((x,y)=>(y.end_time||0)-(x.end_time||0)).slice(0,10);
 }
 async function loadChess(){
-  if(chessCache)return chessCache;
+  if(chessCache&&Date.now()-chessCache.t<60000)return chessCache;
   const [p,s,g]=await Promise.all([
     getJSON(CHESS_API),
     getJSON(CHESS_API+"/stats").catch(()=>({})),
     recentGames().catch(()=>[])
   ]);
-  return chessCache={p,s,g};
+  return chessCache={p,s,g,t:Date.now()};
 }
 const DRAWS=new Set(["agreed","repetition","stalemate","insufficient","50move","timevsinsufficient"]);
 function ago(ts){
   if(!ts)return "";
   const d=Math.max(0,Date.now()/1000-ts);
+  if(d<120)return "Just now";
   if(d<3600)return Math.max(1,Math.round(d/60))+"m ago";
   if(d<86400)return Math.round(d/3600)+"h ago";
   if(d<86400*30)return Math.round(d/86400)+"d ago";
@@ -534,6 +570,68 @@ function gameRow(g){
   const tc=g.time_class?g.time_class[0].toUpperCase()+g.time_class.slice(1):"";
   return `<div class="gm"><span class="res ${k}" aria-label="${label}">${letter}</span><div class="who"><div class="op">${esc(opp.username)} (${esc(opp.rating)})</div><div class="sub">${esc(tc)}${g.rated===false?", casual":""}, as ${white?"white":"black"}</div></div><span class="dt">${esc(ago(g.end_time))}</span></div>`;
 }
+/* Streak and league are not in chess.com's public data, so they live here.
+   The streak counts up by itself from this date; edit the numbers if your streak resets. */
+const CHESS_EXTRA={streak:{days:512,asOf:"2026-12-19"},league:"Champion"};
+const PIECES={
+ p:`<circle cx="50" cy="27" r="13"/><path d="M40 40h20l-3 9H43z"/><path d="M38 49h24c0 14 8 22 14 32H24c6-10 14-18 14-32z"/><rect x="22" y="81" width="56" height="9" rx="4"/>`,
+ r:`<path d="M27 15h11v10h8V15h8v10h8V15h11v26H27z"/><path d="M33 41h34l4 37H29z"/><rect x="22" y="78" width="56" height="12" rx="4"/>`,
+ n:`<path d="M30 80c0-20 10-30 16-38-6 0-14 4-18 10l-8-6C26 32 38 16 58 14c14 0 26 12 26 32 0 12-2 24-4 34z"/><rect x="22" y="80" width="56" height="10" rx="4"/><circle cx="58" cy="32" r="3" fill="#4d4b49" stroke="none"/>`,
+ b:`<circle cx="50" cy="13" r="6"/><ellipse cx="50" cy="36" rx="13" ry="19"/><rect x="35" y="53" width="30" height="7" rx="3"/><path d="M38 60h24c0 12 8 18 12 22H26c4-4 12-10 12-22z"/><rect x="22" y="82" width="56" height="9" rx="4"/>`,
+ q:`<path d="M22 28l12 16 6-22 10 20 10-20 6 22 12-16-6 40H28z"/><rect x="24" y="68" width="52" height="8" rx="3"/><rect x="20" y="78" width="60" height="12" rx="4"/>`,
+ k:`<rect x="46" y="6" width="8" height="26"/><rect x="38" y="14" width="24" height="8"/><path d="M36 34h28c2 14 14 22 14 40H22c0-18 12-26 14-40z"/><rect x="20" y="76" width="60" height="14" rx="4"/>`
+};
+const PG='fill="#a3a19f" stroke="#615f5d" stroke-width="3" stroke-linejoin="round"';
+function boardSvg(){
+  let h=`<svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>${Object.keys(PIECES).map(k=>`<symbol id="pc-${k}" viewBox="0 0 100 100"><g ${PG}>${PIECES[k]}</g></symbol>`).join("")}</defs>`;
+  const back="rnbqkbnr";
+  for(let r=0;r<2;r++)for(let c=0;c<8;c++){
+    h+=`<rect x="${c*100}" y="${r*100}" width="100" height="100" fill="${(r+c)%2?"#6a8a4a":"#c7c9ad"}"/><use href="#pc-${r?back[c]:"p"}" x="${c*100}" y="${r*100}" width="100" height="100"/>`;
+  }
+  return h+"</svg>";
+}
+const IC={
+ streak:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 5-12 1 3 3 4 4 4-1-6 0-12 3-16z" fill="#1fb89b"/><circle cx="24" cy="29" r="4" fill="#fff"/><path d="M19 38c0-5 2-7 5-7s5 2 5 7z" fill="#fff"/></svg>`,
+ trophy:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="#f5c52e"/><path d="M14 10H7c0 8 3 12 8 13M34 10h7c0 8-3 12-8 13" fill="none" stroke="#f5c52e" stroke-width="3"/><rect x="21" y="26" width="6" height="8" fill="#f5c52e"/><rect x="15" y="34" width="18" height="6" rx="2" fill="#f5c52e"/></svg>`,
+ puzzle:n=>`<svg viewBox="5 7 34 38" aria-hidden="true"><path d="M8 16h9a4.5 4.5 0 1 1 9 0h9v9a4.5 4.5 0 1 0 0 9v8H8z" fill="#b8b7b5"/>${n!=null?`<text x="21" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#fff" stroke="#6d6c6a" stroke-width=".8">${esc(n)}</text>`:""}</svg>`,
+ rapid:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="3" width="10" height="5" rx="2" fill="#6ba33a"/><circle cx="24" cy="27" r="17" fill="#6ba33a"/><circle cx="24" cy="27" r="12.5" fill="#f2f2f0"/><path d="M24 27l5-9" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg>`,
+ bolt:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M28 3 10 28h11l-4 17L38 19H26z" fill="#f4c430"/></svg>`,
+ sun:`<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#f0b323" stroke-width="4" stroke-linecap="round">${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<path d="M${(24+15*Math.cos(a)).toFixed(1)} ${(24+15*Math.sin(a)).toFixed(1)}L${(24+20*Math.cos(a)).toFixed(1)} ${(24+20*Math.sin(a)).toFixed(1)}"/>`}).join("")}</g><circle cx="24" cy="24" r="11" fill="#fbdc5f"/></svg>`,
+ bullet:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 8c-8 0-18 8-22 18l6 6c10-4 18-14 16-24z" fill="#f4c430"/><path d="M6 36l8-6M10 42l8-6" stroke="#aaa" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+function flagHtml(url){
+  const c=(url||"").split("/").pop().toUpperCase();
+  if(c==="NG")return `<span class="flag-ng" role="img" aria-label="Nigeria"></span>`;
+  const f=flag(url); return f?`<span aria-hidden="true">${f}</span>`:"";
+}
+function streakDays(){
+  const x=CHESS_EXTRA.streak; if(!x)return null;
+  const days=Math.floor((new Date().setHours(0,0,0,0)-new Date(x.asOf+"T00:00:00").getTime())/864e5);
+  return x.days+Math.max(0,days);
+}
+function profileHtml(p,s,g,profileUrl){
+  const ini=esc(CHESS_USER[0].toUpperCase());
+  const joined=p.joined?new Date(p.joined*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"–";
+  const online=p.last_online&&(Date.now()/1000-p.last_online)<900;
+  const tiles=[];
+  const sd=streakDays();
+  if(sd!==null)tiles.push(`<div class="tile3 streak">${IC.streak}<b>${sd} days<br>Streak</b></div>`);
+  if(CHESS_EXTRA.puzzles)tiles.push(`<div class="tile3">${IC.puzzle(CHESS_EXTRA.puzzles.n)}<b>${esc(CHESS_EXTRA.puzzles.level)}<br>Puzzles</b></div>`);
+  if(CHESS_EXTRA.league)tiles.push(`<div class="tile3 league">${IC.trophy}<b>${esc(CHESS_EXTRA.league)}<br>League</b></div>`);
+  const rate=[["Rapid","chess_rapid",IC.rapid],["Blitz","chess_blitz",IC.bolt],["Daily","chess_daily",IC.sun],["Bullet","chess_bullet",IC.bullet]]
+    .map(([n,k,ic])=>`<div class="rcard">${ic}<b>${esc(s&&s[k]&&s[k].last?s[k].last.rating:"–")}</b><span>${n}</span></div>`);
+  if(s&&s.tactics&&s.tactics.highest)rate.push(`<div class="rcard">${IC.puzzle()}<b>${esc(s.tactics.highest.rating)}</b><span>Puzzles</span></div>`);
+  return `<div class="pf-banner">${boardSvg()}</div>
+  <div class="pf-id"><div class="pf-avx"><div class="img">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#b3b1ae" stroke="#8d8b89" stroke-width="2">${PIECES.p}</g></svg>`}</div><span class="dot${online?"":" off"}" role="img" aria-label="${online?"Online now":"Offline"}"></span></div>
+  <div class="pf-who"><div class="pf-un">${esc(p.username||CHESS_USER)} ${flagHtml(p.country)}${p.title?`<span class="pf-ttl">${esc(p.title)}</span>`:""}</div>${p.name?`<div class="pf-real">${esc(p.name)}</div>`:""}</div></div>
+  <div class="pf-facts"><div><b>${esc(joined)}</b><span>Joined</span></div><div><b>${esc(typeof p.followers==="number"?p.followers:"–")}</b><span>Followers</span></div><div><b>${esc(ago(p.last_online)||"–")}</b><span>Last online</span></div></div>
+  ${tiles.length?`<div class="pf-tiles" style="grid-template-columns:repeat(${tiles.length},1fr)">${tiles.join("")}</div>`:""}
+  <h2 class="pf-sec">Ratings</h2><div class="pf-rate">${rate.join("")}</div>
+  <h2 class="pf-sec">Recent games</h2>
+  ${g&&g.length?`<div class="gm-list">${g.map(gameRow).join("")}</div>`:`<div class="pf-empty">No recent games to show.</div>`}
+  <div class="pf-btns"><a class="cta" href="${profileUrl}" target="_blank" rel="noopener noreferrer">Challenge me on chess.com</a></div>
+  <p class="pf-note" style="margin-top:14px">Challenging needs a chess.com account, so that button opens chess.com in a new tab.</p>`;
+}
 function chessView(el){
   el.innerHTML=`<div class="ch-app"><div class="ch-tabs" role="tablist" aria-label="Chess"><button class="ch-tab" role="tab" id="tabP" aria-selected="true" aria-controls="chPane">${profIco}Profile</button><button class="ch-tab" role="tab" id="tabB" aria-selected="false" aria-controls="chPane">${botIco}Magnus Rapha</button></div><div class="ch-pane" id="chPane" role="tabpanel"></div></div>`;
   const pane=$("#chPane",el), tp=$("#tabP",el), tb=$("#tabB",el);
@@ -545,21 +643,8 @@ function chessView(el){
     pane.innerHTML=`<div class="pf-head"><div class="pf-av">${ini}</div><div><div class="pf-name">${esc(CHESS_USER)}</div><div class="pf-meta">Loading from chess.com</div></div></div>`;
     try{
       const {p,s,g}=await loadChess(); if(!alive||tp.getAttribute("aria-selected")!=="true")return;
-      const joined=p.joined?new Date(p.joined*1000).toLocaleDateString("en-GB",{month:"short",year:"numeric"}):"";
-      const fl=flag(p.country);
-      const meta=[p.name,joined?"Joined "+joined:"",typeof p.followers==="number"?p.followers+" followers":"",p.last_online?"Online "+ago(p.last_online):""].filter(Boolean).join(", ");
-      const modes=[["Rapid","chess_rapid"],["Blitz","chess_blitz"],["Bullet","chess_bullet"]];
-      const cards=modes.map(([n,k])=>{
-        const x=s&&s[k]; const r=x&&x.record;
-        return `<div class="st"><div class="m">${n}</div><div class="r">${esc(x&&x.last?x.last.rating:"–")}</div><div class="rec">${r?`${esc(r.win)}W ${esc(r.loss)}L ${esc(r.draw)}D`:"No games yet"}</div>${x&&x.best?`<div class="rec">Best ${esc(x.best.rating)}</div>`:""}</div>`;
-      });
-      if(s&&s.tactics&&s.tactics.highest)cards.push(`<div class="st"><div class="m">Puzzles</div><div class="r">${esc(s.tactics.highest.rating)}</div><div class="rec">Highest rating</div></div>`);
-      pane.innerHTML=`<div class="pf-head"><div class="pf-av">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:ini}</div><div><div class="pf-name">${esc(p.username||CHESS_USER)} <span class="pf-flag">${fl}</span></div><div class="pf-meta">${esc(meta)}</div></div></div>
-      <div class="pf-stats">${cards.join("")}</div>
-      <h2 class="pf-sec">Recent games</h2>
-      ${g&&g.length?`<div class="gm-list">${g.map(gameRow).join("")}</div>`:`<div class="pf-empty">No recent games to show.</div>`}
-      <div class="pf-btns"><a class="cta" href="${profileUrl}" target="_blank" rel="noopener noreferrer">Challenge me on chess.com</a></div>
-      <p class="pf-note" style="margin-top:14px">Challenging needs a chess.com account, so that button opens chess.com in a new tab.</p>`;
+      pane.innerHTML=profileHtml(p,s,g,profileUrl);
+      pane.scrollTop=0;
     }catch(_){
       if(!alive)return;
       pane.innerHTML=`<div class="pf-head"><div class="pf-av">${ini}</div><div><div class="pf-name">${esc(CHESS_USER)}</div><div class="pf-meta">Live stats are unavailable right now.</div></div></div><a class="cta" href="${profileUrl}" target="_blank" rel="noopener noreferrer">Open my chess.com profile</a>`;
@@ -571,7 +656,14 @@ function chessView(el){
   }
   tp.addEventListener("click",showProfile); tb.addEventListener("click",showBot);
   showProfile();
-  return ()=>{alive=false;};
+  const timer=setInterval(()=>{
+    if(tp.getAttribute("aria-selected")!=="true")return;
+    loadChess().then(d=>{
+      if(!alive||tp.getAttribute("aria-selected")!=="true")return;
+      const y=pane.scrollTop; pane.innerHTML=profileHtml(d.p,d.s,d.g,profileUrl); pane.scrollTop=y;
+    }).catch(()=>{});
+  },60000);
+  return ()=>{alive=false;clearInterval(timer);};
 }
 
 /* ---------- Tools (floating icons) ---------- */
