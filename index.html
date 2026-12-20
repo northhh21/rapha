@@ -441,7 +441,7 @@ const BOT_URL="https://magnus-rapha-lac.vercel.app";
 const KLAVE_URL="https://klaveapp.vercel.app/";
 /* Paste your Cal.com booking link here, e.g. "https://cal.com/yourname/30min".
    Until then the Book a meeting button opens an email draft instead. */
-const CAL_URL="";
+const CAL_URL="https://cal.com/raphayal/30min";
 const MEET_MINUTES=30;
 const WORK_MAIL="mailto:Raphandrew3@gmail.com?subject="+encodeURIComponent("Let's work together");
 
@@ -1079,7 +1079,7 @@ function aboutView(el){
     const art=typeof d.albumImageUrl==="string"&&d.albumImageUrl.startsWith("https://")?d.albumImageUrl:"";
     const link=typeof d.songUrl==="string"&&d.songUrl.startsWith("https://")?d.songUrl:"";
     const live=!!d.isPlaying;
-    sec.innerHTML=`<section class="card"><div class="dl${live?" live":""}">${live?"Listening now":"Last played"}</div><div class="media"><div class="art${art?"":" ph"}">${art?`<img src="${esc(art)}" alt="">`:"♪"}</div><div class="mb"><div class="mt">${esc(d.title)}</div><div class="ma">${esc(d.artist||"")}</div>${link?`<a class="pill" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open on Last.fm ↗</a>`:""}</div></div></section>`;
+    sec.innerHTML=`<section class="card"><div class="dl${live?" live":""}">${live?"Listening now":"Last played"}</div><div class="media"><div class="art${art?"":" ph"}">${art?`<img src="${esc(art)}" alt="">`:"♪"}</div><div class="mb"><div class="mt">${esc(d.title)}</div><div class="ma">${esc(d.artist||"")}</div>${link?`<a class="pill" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>`:""}</div></div></section>`;
     sec.hidden=false;
   }).catch(()=>{});
 }
