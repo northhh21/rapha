@@ -303,6 +303,14 @@ a.card:active{opacity:.8}
 .ab p.ab-say{max-width:none;font-size:clamp(26px,7vw,34px);font-weight:500;letter-spacing:-.02em;color:#777;margin:30px 2px 0;line-height:1.2}
 .ab-say b{font-weight:500;color:#fff}
 .ab-say a{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.fav-score{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:2px 0 14px;display:flex;align-items:baseline;gap:10px}
+.fav-score small{font-size:16px;font-weight:500;color:#8e8e93;letter-spacing:0}
+.fav-acts{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.ghost{padding:9px 12px;color:#8e8e93;font-size:15px}
+.card .fav .hd{flex:none;touch-action:none;cursor:grab;color:#8e8e93;font-size:22px;line-height:1;padding:6px 4px 6px 8px;border-radius:8px;min-width:34px;min-height:34px}
+.card .fav li.drag{position:relative;z-index:3;background:#1c1c1e;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.6);padding-left:8px;padding-right:8px;cursor:grabbing}
+.card .fav li.drag .hd{cursor:grabbing}
+.card .fav li .tag{white-space:nowrap}
 .club{display:flex;align-items:center;gap:14px}
 .crest{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center}
 .crest img{max-width:100%;max-height:100%;display:block}
@@ -422,6 +430,7 @@ a.card:active{opacity:.8}
 <script>
 "use strict";
 const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -482,12 +491,13 @@ const FOLDERS=[
  {name:"Stack & Skills",notes:[
   {title:"Web",preview:"HTML, CSS, JavaScript",tags:["HTML","CSS","JavaScript","Python"],body:["What I build websites and web apps with."]},
   {title:"Trading",preview:"BTC, USDT, ETH, P2P, Binance, Bybit",tags:["BTC","USDT","ETH","P2P","Binance","Bybit"],body:["The assets and platforms I trade on through Rapha's Exchange."]}
- ]},
- {name:"Work with me",notes:[
+ ]}
+];
+/* Notes that sit outside any folder */
+const LOOSE=[
   {title:"Let's build something",preview:"Websites and web apps for your idea",
    body:["I build websites and web apps for businesses and individuals, from a single landing page to a full product.","If you have an idea, a project or a problem to solve, I'd love to hear about it. Send me a message and let's make it real."],
    link:WORK_MAIL,linkLabel:"Email me"}
- ]}
 ];
 
 const PROJECTS=[
@@ -633,6 +643,8 @@ function notesView(el){
     if(v.t==="folders"){
       h=`<div class="n"><div class="n-nav"></div><div class="n-scroll"><h1 class="n-title">Folders</h1><div class="n-group">${
         FOLDERS.map((f,i)=>`<button class="n-row" data-f="${i}">${folderIco}<span class="nm">${esc(f.name)}</span><span class="ct">${f.notes.length}</span>${chev}</button>`).join("")
+      }</div><div class="n-group" style="margin-top:22px">${
+        LOOSE.map((n,i)=>`<button class="n-row n-note" data-l="${i}"><span class="tx"><span class="nt1" style="display:block">${esc(n.title)}</span><span class="nt2" style="display:block">${esc(n.preview)}</span></span>${chev}</button>`).join("")
       }</div></div></div>`;
     }else if(v.t==="list"){
       const f=FOLDERS[v.f];
@@ -640,8 +652,8 @@ function notesView(el){
         f.notes.map((n,i)=>`<button class="n-row n-note" data-n="${i}"><span class="tx"><span class="nt1" style="display:block">${esc(n.title)}</span><span class="nt2" style="display:block">${esc(n.preview)}</span></span>${chev}</button>`).join("")
       }</div></div></div>`;
     }else{
-      const f=FOLDERS[v.f], n=f.notes[v.n];
-      h=`<div class="n"><div class="n-nav"><button class="n-back" data-go="list">${back}${esc(f.name)}</button></div><div class="n-scroll n-body"><h2>${esc(n.title)}</h2>${
+      const loose=v.f===undefined, f=loose?{name:"Folders"}:FOLDERS[v.f], n=loose?LOOSE[v.n]:f.notes[v.n];
+      h=`<div class="n"><div class="n-nav"><button class="n-back" data-go="${loose?"folders":"list"}">${back}${esc(f.name)}</button></div><div class="n-scroll n-body"><h2>${esc(n.title)}</h2>${
         (n.tags?`<div class="tags">${n.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:"")
       }${n.body.map(p=>`<p>${esc(p)}</p>`).join("")}${
         n.link?`<a class="n-link" href="${esc(n.link)}"${n.link.startsWith("mailto:")?"":` target="_blank" rel="noopener noreferrer"`}>${esc(n.linkLabel||"Open")}</a>`:""
@@ -652,6 +664,7 @@ function notesView(el){
   el.addEventListener("click",e=>{
     const b=e.target.closest("button"); if(!b||!el.contains(b))return;
     if(b.dataset.f!==undefined){v={t:"list",f:+b.dataset.f};draw();}
+    else if(b.dataset.l!==undefined){v={t:"note",n:+b.dataset.l};draw();}
     else if(b.dataset.n!==undefined){v={t:"note",f:v.f,n:+b.dataset.n};draw();}
     else if(b.dataset.go==="folders"){v={t:"folders"};draw();}
     else if(b.dataset.go==="list"){v={t:"list",f:v.f};draw();}
@@ -974,18 +987,15 @@ function aboutView(el){
   function favHtml(f){
     const s=st[f.id], mine=f.items; let body="";
     if(s.mode==="view"){
-      body=`<button class="pill" type="button" data-fav="${f.id}" data-act="start">Compare with mine</button><ol class="fav">${mine.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="nm">${esc(x)}</span><span class="hd" aria-hidden="true">≡</span></li>`).join("")}</ol>`;
-    }else if(s.mode==="rank"){
-      body=`<p class="blurb">Move them into your order, then compare.</p><ol class="fav">${s.order.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="nm">${esc(x)}</span><span class="mv"><button type="button" data-fav="${f.id}" data-act="up" data-i="${i}" aria-label="Move ${esc(x)} up"${i===0?" disabled":""}>↑</button><button type="button" data-fav="${f.id}" data-act="down" data-i="${i}" aria-label="Move ${esc(x)} down"${i===mine.length-1?" disabled":""}>↓</button></span></li>`).join("")}</ol><button class="pill pri" type="button" data-fav="${f.id}" data-act="done">See how we compare</button><button class="pill" type="button" data-fav="${f.id}" data-act="cancel">Cancel</button>`;
+      body=`<ol class="fav">${mine.map((x,i)=>`<li><span class="rk">${i+1}</span><span class="nm">${esc(x)}</span></li>`).join("")}</ol><button class="pill" type="button" data-fav="${f.id}" data-act="start">Compare with mine</button>`;
     }else{
       const r=agreement(mine,s.order);
-      body=`<div class="fav-score">${r.pct}% match</div><p class="blurb">${r.same} of ${mine.length} in the same spot.</p><ol class="fav">${s.order.map((x,i)=>{const j=mine.indexOf(x);return `<li><span class="rk">${i+1}</span><span class="nm">${esc(x)}</span>${j===i?`<span class="tag ok">same spot</span>`:`<span class="tag">I put it #${j+1}</span>`}</li>`;}).join("")}</ol><button class="pill pri" type="button" data-fav="${f.id}" data-act="start">Rank again</button><button class="pill" type="button" data-fav="${f.id}" data-act="cancel">Back to mine</button>`;
+      body=`<p class="blurb">${esc(f.blurb)}</p><div class="fav-score">${r.pct}%<small>match</small></div><div class="fav-acts"><button class="pill" type="button" data-fav="${f.id}" data-act="start">Start over</button><button class="ghost" type="button" data-fav="${f.id}" data-act="cancel">Back to mine</button></div><ol class="fav rank">${s.order.map((x,i)=>{const j=mine.indexOf(x);return `<li data-n="${esc(x)}"><span class="rk">${i+1}</span><span class="nm">${esc(x)}</span><span class="tag${j===i?" ok":""}">Rapha's #${j+1}</span><button type="button" class="hd" data-fav="${f.id}" data-act="drag" aria-label="Reorder ${esc(x)}. Drag, or use the up and down arrow keys.">≡</button></li>`;}).join("")}</ol>`;
     }
-    return `<section class="card" id="fav-${f.id}" aria-label="${esc(f.title)}"><h2>${esc(f.title)}</h2>${s.mode==="view"?`<p class="blurb">${esc(f.blurb)}</p>`:""}${body}</section>`;
+    return `<section class="card" id="fav-${f.id}" aria-label="${esc(f.title)}"><h2>${esc(f.title)}</h2>${body}</section>`;
   }
 
   el.innerHTML=`<div class="ab"><div class="ab-in">
-    <div class="ab-photo"><span aria-hidden="true">R</span><img src="about.jpg" alt="Rapha" onerror="this.remove()"><svg class="ab-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16z" fill="#ffd60a"/></svg></div>
     <h1>I'm Rapha, a web developer and engineering student.</h1>
     <div class="card">
     <p>I build websites and web apps for businesses and individuals, from a single landing page to a full product. I'm the lead frontend developer at Klave, a marketplace for human-made beats.</p>
@@ -1004,22 +1014,62 @@ function aboutView(el){
   function redraw(id,focusSel){
     const f=lists.find(x=>x.id===id), node=$("#fav-"+id,el); if(!f||!node)return;
     node.outerHTML=favHtml(f);
-    if(focusSel){const t=$("#fav-"+id+" "+focusSel,el); if(t&&!t.disabled)t.focus({preventScroll:true});}
+    if(focusSel){const t=$("#fav-"+id+" "+focusSel,el); if(t)t.focus({preventScroll:true});}
   }
+  const orderFromDom=id=>$$("#fav-"+id+" .fav.rank li",el).map(li=>li.dataset.n);
   el.addEventListener("click",e=>{
     const b=e.target.closest("button[data-fav]"); if(!b||!el.contains(b))return;
     const id=b.dataset.fav, f=lists.find(x=>x.id===id); if(!f)return;
-    const s=st[id], act=b.dataset.act, i=+b.dataset.i;
-    if(act==="start"){s.mode="rank";s.order=shuffled(f.items);redraw(id,'[data-act="up"]:not(:disabled)');}
+    const s=st[id], act=b.dataset.act;
+    if(act==="start"){s.mode="rank";s.order=shuffled(f.items);redraw(id);}
     else if(act==="cancel"){s.mode="view";redraw(id);}
-    else if(act==="done"){s.mode="result";redraw(id);}
-    else if(act==="up"||act==="down"){
-      const j=act==="up"?i-1:i+1; if(j<0||j>=s.order.length)return;
-      [s.order[i],s.order[j]]=[s.order[j],s.order[i]];
-      redraw(id,`[data-act="${act}"][data-i="${j}"]`);
-      const t=$(`#fav-${id} [data-act="${act}"][data-i="${j}"]`,el);
-      if(t&&t.disabled){const o=$(`#fav-${id} [data-act="${act==="up"?"down":"up"}"][data-i="${j}"]`,el); if(o)o.focus({preventScroll:true});}
+  });
+  /* keyboard reorder on the handle */
+  el.addEventListener("keydown",e=>{
+    const h=e.target.closest&&e.target.closest("button.hd"); if(!h||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;
+    e.preventDefault();
+    const id=h.dataset.fav, s=st[id], li=h.closest("li"), n=li.dataset.n, i=s.order.indexOf(n), j=e.key==="ArrowUp"?i-1:i+1;
+    if(j<0||j>=s.order.length)return;
+    [s.order[i],s.order[j]]=[s.order[j],s.order[i]];
+    redraw(id);
+    const nl=$$("#fav-"+id+" .fav.rank li",el)[j]; if(nl)nl.querySelector(".hd").focus({preventScroll:true});
+  });
+  /* drag and drop on the handle */
+  el.addEventListener("pointerdown",e=>{
+    const h=e.target.closest&&e.target.closest("button.hd"); if(!h||!el.contains(h)||(e.pointerType==="mouse"&&e.button!==0))return;
+    e.preventDefault();
+    const id=h.dataset.fav, li=h.closest("li"), list=li.parentNode, scroller=$(".ab",el);
+    const grab=e.clientY-li.getBoundingClientRect().top; let y=e.clientY, raf=0;
+    li.classList.add("drag"); try{h.setPointerCapture(e.pointerId);}catch(_){}
+    function place(){
+      li.style.transform="";
+      for(let guard=0;guard<60;guard++){
+        const r=li.getBoundingClientRect(), c=y-grab+r.height/2;
+        const pv=li.previousElementSibling, nx=li.nextElementSibling;
+        if(pv){const q=pv.getBoundingClientRect(); if(c<q.top+q.height/2){list.insertBefore(li,pv);continue;}}
+        if(nx){const q=nx.getBoundingClientRect(); if(c>q.top+q.height/2){list.insertBefore(nx,li);continue;}}
+        break;
+      }
+      li.style.transform="";
+      const r=li.getBoundingClientRect();
+      li.style.transform=`translateY(${y-grab-r.top}px)`;
     }
+    function tick(){
+      const sr=scroller.getBoundingClientRect(); let d=0;
+      if(y<sr.top+70)d=-9; else if(y>sr.bottom-70)d=9;
+      if(d){scroller.scrollTop+=d;place();}
+      raf=requestAnimationFrame(tick);
+    }
+    function move(ev){y=ev.clientY;place();}
+    function end(){
+      cancelAnimationFrame(raf);
+      h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",end);h.removeEventListener("pointercancel",end);
+      li.style.transform=""; li.classList.remove("drag");
+      st[id].order=orderFromDom(id);
+      redraw(id,'.hd');
+    }
+    h.addEventListener("pointermove",move);h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+    raf=requestAnimationFrame(tick); place();
   });
 
   /* Last played song, if the endpoint exists */
