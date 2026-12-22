@@ -258,6 +258,7 @@ a.card:active{opacity:.8}
 .ab{height:100%;overflow:auto;background:#000}
 .ab-in{max-width:620px;margin:0 auto;padding:10px 24px 80px}
 .ab-photo{position:relative;width:min(230px,62%);aspect-ratio:4/5;margin:8px 0 26px;border-radius:22px;background:linear-gradient(160deg,#2c2c30,#111);display:flex;align-items:center;justify-content:center;font-size:76px;font-weight:800;color:rgba(255,255,255,.16)}
+.ab .ab-photo{margin:6px 0 18px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
 .ab-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;display:block}
 .ab-star{position:absolute;top:-12px;right:-14px;width:38px;height:38px}
 .ab h1{font-size:clamp(28px,7.4vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-bottom:18px}
@@ -1088,6 +1089,7 @@ function aboutView(el){
 
   el.innerHTML=`<div class="ab"><div class="ab-in">
     <h1>I'm Rapha, a web developer and engineering student.</h1>
+    <div class="ab-photo"><img src="about.jpg" alt="Rapha" onerror="this.parentNode.remove()"></div>
     <div class="card">
     <p>I build websites and web apps for businesses and individuals, from a single landing page to a full product. I'm the lead frontend developer at Klave, a marketplace for human-made beats.</p>
     <p>I also run Rapha's Exchange, where I help people in Nigeria turn crypto into naira quickly and safely.</p>
